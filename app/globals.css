@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ── */
+:root {
+  color-scheme: dark;
+  --accent: #00FF41;
+}
+
+.light {
+  color-scheme: light;
+  --accent: #00b330;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Selection ── */
+::selection { background: #00FF41; color: #000; }
+.dark ::selection { background: #00FF41; color: #000; }
+
+/* ── Grid Background ── */
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .light .bg-grid {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #00FF41, #00cc35, #7fff00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .card-glow:hover {
+    box-shadow: 0 0 20px rgba(0,255,65,0.12), 0 0 40px rgba(0,255,65,0.04);
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #040404; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #00FF41; }
+
+/* ── Prose (blog) ── */
+.prose-cyber h1, .prose-cyber h2, .prose-cyber h3 { color: #fff; }
+.prose-cyber a { color: #00FF41; text-decoration: underline; }
+.prose-cyber code { background: #1a1a1a; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+.prose-cyber pre { background: #111; border: 1px solid #222; border-radius: 8px; padding: 1.2rem; overflow-x: auto; }
+.prose-cyber blockquote { border-left: 3px solid #00FF41; padding-left: 1rem; color: #888; }
+
+/* ── Light mode overrides ── */
+.light body { background: #f8f9fa; color: #111; }
+.light .bg-[#050505] { background: #f8f9fa; }
+.light .bg-[#111111],
+.light .bg-[#141414],
+.light .bg-\[#111\] { background: #fff; }
+.light .border-\[#1e1e1e\],
+.light .border-\[#222\],
+.light .border-\[#2a2a2a\],
+.light .border-\[#333\] { border-color: #e2e8f0; }
+.light .text-\[#888\],
+.light .text-\[#888888\] { color: #64748b; }
+.light .text-\[#aaa\] { color: #475569; }
+.light .text-\[#ccc\] { color: #1e293b; }
+.light .text-white { color: #0f172a; }
+.light .text-cyber-muted { color: #64748b; }
+.light .text-cyber-text { color: #1e293b; }
+.light .bg-\[#0a0a0a\] { background: #f1f5f9; }
